@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "../engineering-standards"
+    ],
+    "deny": [
+      "Edit(../engineering-standards/**)",
+      "Write(../engineering-standards/**)"
+    ]
+  }
+}
