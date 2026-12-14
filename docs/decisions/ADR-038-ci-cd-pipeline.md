@@ -14,7 +14,7 @@ The pipeline is adapted from one Enzo used for a microservices project with a re
 
 ## Decision drivers
 
-- Nothing reaches `develop` or `main` without passing the build and tests.
+- Nothing reaches `main` without passing the build and tests, and `develop` is checked on every push.
 - Nothing is deployed without passing the end-to-end tests.
 - One version identifies the whole system, so what was tested is what is deployed.
 - Keep the pipeline simple, with no version bookkeeping per application.
@@ -35,16 +35,16 @@ The pipeline is adapted from one Enzo used for a microservices project with a re
 
 Option 2.
 
-**On every pull request to `develop` or `main` (Phase 1).** Branches follow [ADR-039](ADR-039-branching-strategy.md).
+**On every push to `develop` and every pull request to `main` (Phase 1).** Branches follow [ADR-039](ADR-039-branching-strategy.md).
 
 - A workflow runs `./gradlew build`: compilation, unit tests, integration tests with Testcontainers, and Spring Modulith verification ([ADR-024](ADR-024-testing-toolset.md)).
 - The workflow uses Temurin JDK 25 and `gradle/actions/setup-gradle`, which caches Gradle state between runs and validates the Gradle wrapper.
 - It has read-only repository permissions. Actions are pinned to commit SHAs, and Dependabot keeps them up to date. A newer run on the same branch cancels the one in progress.
-- **Branch protection on `develop` and `main`:** changes arrive through pull requests; the build must pass; no review is required, because REMP has one developer; force pushes and deletion are blocked.
+- **Branch protection:** `main` accepts changes only through pull requests whose build passed; no review is required, because REMP has one developer. `develop` accepts direct pushes, because work branches are merged into it without a pull request. Force pushes and deletion are blocked on both.
 
 **On every push to `main` (Phases 6 and 7),** that is, on every release or hotfix ([ADR-039](ADR-039-branching-strategy.md)), one workflow runs these stages in order, each only if the previous one passed:
 
-1. **Build and tests:** the same build as for pull requests.
+1. **Build and tests:** the same build as for `develop` and pull requests.
 2. **Images:** build the images of all three applications, tag each with the commit SHA, and push them to GHCR. Only this job may write packages. Images should be reproducible, so that an unchanged application produces an identical image and the push uploads nothing new; the image tool is chosen in Phase 7, and Spring Boot's `bootBuildImage` works this way by design.
 3. **End-to-end tests:** start the Compose stack on the runner from exactly those images, and run the end-to-end tests against it.
 4. **Deploy:** in a GitHub environment named `demo`, whose secrets hold the VPS access, connect to the VPS, set the version to the commit SHA, then run `docker compose pull` and `docker compose up -d`. Compose recreates only the containers whose image or configuration changed. Deployments do not cancel each other; they queue.
@@ -58,7 +58,7 @@ Option 2.
 
 ### Positive
 
-- Every commit on `develop` and `main` built and passed its tests, and every deployed version passed the end-to-end tests.
+- Every commit on `main` built and passed its tests, and every deployed version passed the end-to-end tests.
 - No version bookkeeping per application, and no commits by CI.
 - Unchanged applications cost little to rebuild and are not restarted on the VPS.
 

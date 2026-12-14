@@ -51,8 +51,8 @@ flowchart LR
 
 The workflow and its tools are decided in [ADR-026](../decisions/ADR-026-delivery-and-hosting.md), and the pipeline in [ADR-038](../decisions/ADR-038-ci-cd-pipeline.md):
 
-- Work happens on branches from `develop`, and a release is a pull request from `develop` to `main` ([ADR-039](../decisions/ADR-039-branching-strategy.md)).
-- **Pull requests to `develop` or `main`** run the Gradle build: unit tests, integration tests, and Spring Modulith verification. Branch protection makes it a condition for merging.
+- Work happens on branches from `develop` that are merged back into it, and a release is a pull request from `develop` to `main` ([ADR-039](../decisions/ADR-039-branching-strategy.md)).
+- **Each push to `develop` and each pull request to `main`** run the Gradle build: unit tests, integration tests, and Spring Modulith verification. Branch protection makes it a condition for merging into `main`.
 - **Each push to `main`**, that is, each release or hotfix, runs four stages, each only if the previous one passed: the build and tests; images for all three applications, tagged with the commit SHA and pushed to GHCR; the end-to-end tests against a Compose stack started from those images; and deployment to the VPS, where Compose recreates only the containers whose image or configuration changed.
 - The commit SHA is the version of the whole system. The Compose file refers to the images through a version variable, so CI never commits to the repository. Rolling back means deploying an earlier SHA.
 
