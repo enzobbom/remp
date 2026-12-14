@@ -21,7 +21,7 @@ This is the target technology stack (§2.4). It aims to give practical experienc
 | Database migrations | Flyway | Versioned database schema management | Accepted (target) | [ADR-017](../decisions/ADR-017-postgresql-spring-jdbc-flyway.md) |
 | Local durable storage (V2) | SQLite | Edge-side persistence and offline event buffering | **Future** ([OD-35](../decisions/README.md#open-decisions)) | [Roadmap, V2](../implementation/roadmap.md#v2--durable-edge-storage-and-offline-operation) |
 | Application metrics | Spring Boot Actuator + Micrometer | Health checks and operational metrics | Accepted (target) | [ADR-023](../decisions/ADR-023-observability-instrumentation.md) |
-| Testing | JUnit 5, Testcontainers, Spring Modulith testing | Unit, integration, architecture, and infrastructure-backed tests | Accepted (target) | [ADR-024](../decisions/ADR-024-testing-toolset.md) |
+| Testing | JUnit (Jupiter; JUnit 6 with Spring Boot 4.2), Testcontainers, Spring Modulith testing | Unit, integration, architecture, and infrastructure-backed tests | Accepted (target) | [ADR-024](../decisions/ADR-024-testing-toolset.md) |
 | Failure injection | Toxiproxy | Cut and restore the Edges' connection to Kafka in the demo and in tests | Accepted (target) | [ADR-031](../decisions/ADR-031-failure-injection.md) |
 | Containerisation | Docker | Package independently deployable applications | Accepted (target) | [ADR-025](../decisions/ADR-025-docker-compose-deployment.md) |
 | Local/system deployment | Docker Compose | Run and orchestrate the platform | Accepted (target) | [ADR-025](../decisions/ADR-025-docker-compose-deployment.md) |

@@ -66,7 +66,7 @@ From the V1 architecture (§12):
 
 | Phase | Goal | Status |
 |---|---|---|
-| [Phase 1: Build foundation](phase-1-build-foundation.md) | Gradle multi-project build, bootable applications, module verification, CI build, and local infrastructure | Not started |
+| [Phase 1: Build foundation](phase-1-build-foundation.md) | Gradle multi-project build, bootable applications, module verification, CI build, and local infrastructure | In progress |
 | [Phase 2: Contracts and minimal end-to-end path](phase-2-contracts-and-end-to-end-path.md) | Contracts with a schema version, and one event moving from Edge through Kafka into PostgreSQL | Not started |
 | [Phase 3: Edge pipeline](phase-3-edge-pipeline.md) | Simulation, bounded queues, workers, the hand-off, ownership until Kafka confirms, and the configuration API | Not started |
 | [Phase 4: Central ingestion](phase-4-central-ingestion.md) | Validation, idempotent persistence, acknowledgement after commit, retries and DLT, and controls | Not started |
