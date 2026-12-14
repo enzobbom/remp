@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# IDEs
+.idea/
+*.iml
+out/
+.vscode/
+
+# Local environment overrides
+.env
+
+# OS
+.DS_Store
