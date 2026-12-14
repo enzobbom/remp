@@ -4,8 +4,7 @@
       "../engineering-standards"
     ],
     "deny": [
-      "Edit(../engineering-standards/**)",
-      "Write(../engineering-standards/**)"
+      "Edit(~/Documents/Software Projects/engineering-standards/**)"
     ]
   }
 }
