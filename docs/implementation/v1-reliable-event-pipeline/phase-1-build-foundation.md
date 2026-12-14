@@ -16,7 +16,7 @@ Create the Gradle multi-project build. It holds three bootable Spring Boot appli
 | `edge/`, `central/`, `demo-ui/` | Bootable Spring Boot applications on the target platform ([ADR-006](../../decisions/ADR-006-java-spring-boot-platform.md)), with packages for their intended modules ([ADR-003](../../decisions/ADR-003-spring-modulith-module-boundaries.md)) |
 | `contracts/` | Empty contracts project ([ADR-005](../../decisions/ADR-005-contracts-project-scope.md)) |
 | `infrastructure/compose/` | Local Kafka broker and PostgreSQL database ([ADR-008](../../decisions/ADR-008-single-kafka-broker.md), [ADR-025](../../decisions/ADR-025-docker-compose-deployment.md)) |
-| `.github/` | CI workflow for pull requests to `develop` and `main` that runs the Gradle build and tests, and Dependabot for the pinned actions ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md)) |
+| `.github/` | CI workflow for pushes to `develop` and pull requests to `main` that runs the Gradle build and tests, and Dependabot for the pinned actions ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md)) |
 
 ## Steps
 
@@ -27,8 +27,8 @@ Create the Gradle multi-project build. It holds three bootable Spring Boot appli
 - [ ] Add Spring Modulith verification to the build ([NFR-016](../../requirements/non-functional-requirements.md), [ADR-024](../../decisions/ADR-024-testing-toolset.md)).
 - [ ] Add a local Docker Compose setup with one Kafka broker and one PostgreSQL database. Follow the coexistence conventions ([NFR-028](../../requirements/non-functional-requirements.md)).
 - [x] Resolve the CI part of OD-13 ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md)).
-- [ ] Add the GitHub Actions workflow for pull requests to `develop` and `main`, which runs `./gradlew build`, and Dependabot for the pinned actions ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md)).
-- [ ] After the workflow has run once, and with Enzo's confirmation, protect `develop` and `main`: pull requests only, the build must pass, no required review, no force pushes or deletion ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md)).
+- [ ] Add the GitHub Actions workflow for pushes to `develop` and pull requests to `main`, which runs `./gradlew build`, and Dependabot for the pinned actions ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md)).
+- [ ] After the workflow has run once, and with Enzo's confirmation, protect the branches: `main` accepts only pull requests whose build passed, with no required review; `develop` accepts direct pushes; neither accepts force pushes or deletion ([ADR-038](../../decisions/ADR-038-ci-cd-pipeline.md), [ADR-039](../../decisions/ADR-039-branching-strategy.md)).
 
 ## Testing and verification
 

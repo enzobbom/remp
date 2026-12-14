@@ -46,7 +46,7 @@ The ADRs follow the [ADR template](../../../engineering-standards/templates/adr.
 | [ADR-036](ADR-036-edge-terminal-publication-failures.md) | Edge terminal publication failures | Accepted | 2026-12-14 |
 | [ADR-037](ADR-037-gradle-kotlin-dsl-and-shared-build-configuration.md) | Gradle Kotlin DSL, a version catalog, and convention plugins | Accepted | 2026-12-14 |
 | [ADR-038](ADR-038-ci-cd-pipeline.md) | CI/CD pipeline | Accepted | 2026-12-14 |
-| [ADR-039](ADR-039-branching-strategy.md) | Branching strategy | Accepted | 2026-12-14 |
+| [ADR-039](ADR-039-branching-strategy.md) | Branching strategy and commit messages | Accepted | 2026-12-14 |
 
 ## Open decisions
 
