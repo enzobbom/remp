@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: central
+
+server:
+  port: 8082
