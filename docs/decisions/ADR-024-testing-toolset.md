@@ -22,6 +22,8 @@ Not documented in the source.
 
 The target test tools are JUnit 5, Testcontainers, and Spring Modulith testing. Together they cover unit, integration, architecture, and infrastructure-backed tests (§2.4).
 
+REMP uses the JUnit version that Spring Boot manages. With Spring Boot 4.2 that is JUnit 6, the successor to JUnit 5, with the same Jupiter programming model (Phase 1, 2026-12-14).
+
 How to test follows the engineering standards' [Testing](../../../engineering-standards/principles/testing.md) principles.
 
 ## Consequences

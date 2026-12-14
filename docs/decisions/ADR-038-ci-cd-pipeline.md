@@ -35,7 +35,7 @@ The pipeline is adapted from one Enzo used for a microservices project with a re
 
 Option 2.
 
-**On every push to `develop` and every pull request to `main` (Phase 1).** Branches follow [ADR-039](ADR-039-branching-strategy.md).
+**On every push to `develop` and every pull request to `main` or `develop` (Phase 1).** Branches follow [ADR-039](ADR-039-branching-strategy.md); the pull requests to `develop` are Dependabot's.
 
 - A workflow runs `./gradlew build`: compilation, unit tests, integration tests with Testcontainers, and Spring Modulith verification ([ADR-024](ADR-024-testing-toolset.md)).
 - The workflow uses Temurin JDK 25 and `gradle/actions/setup-gradle`, which caches Gradle state between runs and validates the Gradle wrapper.

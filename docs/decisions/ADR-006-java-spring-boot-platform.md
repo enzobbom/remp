@@ -41,4 +41,4 @@ The full stack is in [Technology stack](../architecture/technology-stack.md).
 
 ## Follow-up
 
-- [ ] Select the versions during implementation, taking compatibility and maintenance into account (§2.4).
+- [x] Select the versions during implementation, taking compatibility and maintenance into account (§2.4). Selected in Phase 1: Java 25, Spring Boot 4.2.0, and Spring Modulith 2.2.0; the version catalog, `gradle/libs.versions.toml`, is the record.
