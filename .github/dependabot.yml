@@ -1,0 +1,11 @@
+# Keeps the pinned GitHub Actions up to date (ADR-038). Pull requests target develop (ADR-039).
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
